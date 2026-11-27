@@ -60,3 +60,20 @@ JSON='{"workspace":{"current_dir":"/tmp/proj/myapp"},"model":{"display_name":"Op
   [[ "$output" == *"✧ /tmp/proj/myapp"* ]]
   [[ "$output" != *$'\033['* ]]
 }
+
+@test "theme: tempo-ember and tempo-thread color the path with their frame color" {
+  run run_statusline_colored "$JSON" STATUSLINE_THEME=tempo-ember
+  [ "$status" -eq 0 ]
+  [[ "$output" == *$'\033[38;5;173m/tmp/proj/myapp'* ]]
+  run run_statusline_colored "$JSON" STATUSLINE_THEME=tempo-thread
+  [ "$status" -eq 0 ]
+  [[ "$output" == *$'\033[38;5;179m/tmp/proj/myapp'* ]]
+}
+
+@test "theme: tempo presets change colors only, icons and separator stay default" {
+  run run_statusline_colored "$JSON" STATUSLINE_THEME=tempo-thread
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"📂"* ]]
+  [[ "$output" == *"│"* ]]
+  [[ "$output" != *"✧"* ]]
+}

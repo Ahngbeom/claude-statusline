@@ -332,6 +332,7 @@ segment keeps its words in every theme.
 |-------|-----------------|
 | `default` | `📂 ~/w/myapp  main  │ Opus 4.6 …` / `🧠 Context 45.0K/200.0K …` |
 | `space` | `✧ ~/w/myapp  main  ⋆ Opus 4.6 …` / `☾ Context 45.0K/200.0K …` |
+| `tempo-ember` `tempo-thread` | `📂 ~/w/myapp  main  │ Opus 4.6 …` (colors only) |
 
 `space` is a constellation theme: icons ✧ (dir) ☾ (context) ✶ (cost) ◌ (cache) ◍ (memory), separator ⋆,
 and a violet/blue palette shared with the `space` theme of
@@ -340,6 +341,15 @@ and a violet/blue palette shared with the `space` theme of
 `space`는 별자리 테마입니다. 아이콘 ✧(경로) ☾(컨텍스트) ✶(비용) ◌(캐시) ◍(메모리), 구분자 ⋆, 보라·남색 팔레트를
 [shell-prompt](https://github.com/Ahngbeom/shell-prompt)의 `space` 테마와 함께 써서 셸 프롬프트와 statusline의
 모양을 맞춥니다.
+
+`tempo-ember` (warm umber) and `tempo-thread` (blue-black) change colors only, using the palette of
+[tempo-theme](https://github.com/Ahngbeom/tempo-theme): the path in the frame color, git and healthy tiers in
+green, warnings in yellow, critical in red-orange. They match the `tempo-*` themes of shell-prompt and look
+right on a terminal set to the same tempo variant.
+
+`tempo-ember`(먹)와 `tempo-thread`(시간선)는 [tempo-theme](https://github.com/Ahngbeom/tempo-theme)의 색만
+바꿉니다. 경로는 틀 색, git과 정상 단계는 녹색, 경고는 노랑, 위험은 적주황입니다. shell-prompt의 `tempo-*`
+테마와 같은 색이고, 터미널 색도 같은 tempo 변형으로 맞추면 바탕과 어울립니다.
 
 ### Color Customization / 색상 커스터마이징
 

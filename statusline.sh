@@ -1,7 +1,7 @@
 #!/bin/bash
 # claude-statusline - A detailed statusline for Claude Code CLI
 # Repository: https://github.com/ahngbeom/claude-statusline
-# Version: 1.15.0
+# Version: 1.16.0
 # License: MIT
 #
 # Features:
@@ -57,7 +57,7 @@
 #   STATUSLINE_SHOW_TODAY=1/0        Line 3 Today (default 1)
 #   STATUSLINE_SHOW_WEEK=1/0         Line 3 Week (default 1)
 #   STATUSLINE_SHOW_MONTH=1/0        Line 3 Month (default 1)
-#   STATUSLINE_THEME=<name>          Preset colors/icons/separator: default, space
+#   STATUSLINE_THEME=<name>          Preset colors/icons/separator: default, space, tempo-ember, tempo-thread
 #                                    (each STATUSLINE_COLOR_*/ICON_*/SEP_CHAR still wins)
 #   STATUSLINE_SEP_CHAR=<str>        Separator character, all lines (default │)
 #   STATUSLINE_COLOR_DIR/_MODEL/_GIT/_CC_VERSION/_OUTPUT_STYLE/_SEP/_CACHE/
@@ -460,6 +460,13 @@
 #     "Opus 5.5 (high, turn:xhigh, thinking)". It reads the transcript tail,
 #     an undocumented field, so it costs one `tail` per render.
 
+# Changes (v1.16.0):
+#   - STATUSLINE_THEME=tempo-ember / tempo-thread: color-only presets from
+#     the tempo-theme project (xterm-256 matches of its dist/ansi256), the
+#     same palette as the shell-prompt tempo themes. Icons and separator stay
+#     as in default. Path in the frame color, git and healthy tiers in green,
+#     warnings in yellow, critical in red-orange.
+
 # Reads all of stdin without forking `cat`: read -d '' consumes up to EOF
 # (no NUL byte appears in JSON input) and populates $input directly.
 IFS= read -r -d '' input
@@ -540,6 +547,26 @@ _apply_theme() {
       : "${STATUSLINE_ICON_DIR:=✧}" "${STATUSLINE_ICON_CONTEXT:=☾}" "${STATUSLINE_ICON_COST:=✶}"
       : "${STATUSLINE_ICON_CACHE:=◌}" "${STATUSLINE_ICON_MEM:=◍}"
       : "${STATUSLINE_SEP_CHAR:=⋆}"
+      ;;
+    tempo-ember)
+      : "${STATUSLINE_COLOR_DIR:=173}" "${STATUSLINE_COLOR_MODEL:=224}" "${STATUSLINE_COLOR_GIT:=85}"
+      : "${STATUSLINE_COLOR_CC_VERSION:=138}" "${STATUSLINE_COLOR_OUTPUT_STYLE:=138}" "${STATUSLINE_COLOR_SESSION_CMD:=138}"
+      : "${STATUSLINE_COLOR_SEP:=101}" "${STATUSLINE_COLOR_CACHE:=80}" "${STATUSLINE_COLOR_DELTA:=138}"
+      : "${STATUSLINE_COLOR_TODAY:=173}" "${STATUSLINE_COLOR_WEEK:=138}" "${STATUSLINE_COLOR_MONTH:=101}"
+      : "${STATUSLINE_COLOR_CTX_OK:=85}" "${STATUSLINE_COLOR_CTX_WARN:=221}" "${STATUSLINE_COLOR_CTX_CRIT:=203}"
+      : "${STATUSLINE_COLOR_SESSION_OK:=85}" "${STATUSLINE_COLOR_SESSION_WARN:=221}" "${STATUSLINE_COLOR_SESSION_CRIT:=203}"
+      : "${STATUSLINE_COLOR_MEM_OK:=85}" "${STATUSLINE_COLOR_MEM_WARN:=221}" "${STATUSLINE_COLOR_MEM_CRIT:=203}"
+      : "${STATUSLINE_COLOR_PR_OK:=85}" "${STATUSLINE_COLOR_PR_WARN:=221}" "${STATUSLINE_COLOR_PR_CRIT:=203}" "${STATUSLINE_COLOR_PR_DRAFT:=138}"
+      ;;
+    tempo-thread)
+      : "${STATUSLINE_COLOR_DIR:=179}" "${STATUSLINE_COLOR_MODEL:=254}" "${STATUSLINE_COLOR_GIT:=85}"
+      : "${STATUSLINE_COLOR_CC_VERSION:=109}" "${STATUSLINE_COLOR_OUTPUT_STYLE:=109}" "${STATUSLINE_COLOR_SESSION_CMD:=109}"
+      : "${STATUSLINE_COLOR_SEP:=108}" "${STATUSLINE_COLOR_CACHE:=80}" "${STATUSLINE_COLOR_DELTA:=109}"
+      : "${STATUSLINE_COLOR_TODAY:=179}" "${STATUSLINE_COLOR_WEEK:=109}" "${STATUSLINE_COLOR_MONTH:=108}"
+      : "${STATUSLINE_COLOR_CTX_OK:=85}" "${STATUSLINE_COLOR_CTX_WARN:=215}" "${STATUSLINE_COLOR_CTX_CRIT:=203}"
+      : "${STATUSLINE_COLOR_SESSION_OK:=85}" "${STATUSLINE_COLOR_SESSION_WARN:=215}" "${STATUSLINE_COLOR_SESSION_CRIT:=203}"
+      : "${STATUSLINE_COLOR_MEM_OK:=85}" "${STATUSLINE_COLOR_MEM_WARN:=215}" "${STATUSLINE_COLOR_MEM_CRIT:=203}"
+      : "${STATUSLINE_COLOR_PR_OK:=85}" "${STATUSLINE_COLOR_PR_WARN:=215}" "${STATUSLINE_COLOR_PR_CRIT:=203}" "${STATUSLINE_COLOR_PR_DRAFT:=109}"
       ;;
   esac
 }

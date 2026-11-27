@@ -184,7 +184,7 @@ _key_description() {
     STATUSLINE_HIDE_COST) echo "Hide session cost (Line 2) and all of Line 3" ;;
     STATUSLINE_MAX_CONTEXT) echo "Override JSONL-fallback context window size (tokens)" ;;
     STATUSLINE_SEP_CHAR) echo "Separator character between segments (all lines)" ;;
-    STATUSLINE_THEME) echo "Preset colors, icons and separator: default or space (individual settings still win)" ;;
+    STATUSLINE_THEME) echo "Preset colors, icons and separator: default, space, tempo-ember or tempo-thread (individual settings still win)" ;;
     STATUSLINE_PATH_MAX) echo "Line 1: shorten the directory beyond this many chars (0 = never)" ;;
     STATUSLINE_PATH_LINK) echo "Line 1: make the directory Cmd/Ctrl+clickable (opens Finder/Explorer)" ;;
     STATUSLINE_SHOW_GIT) echo "Line 1: git branch segment" ;;
